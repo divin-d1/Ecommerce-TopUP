@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rawblox | Premium RFID Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">RAWBLOX</div>
+        <div class="nav-links">
+            <a href="#" class="active" onclick="switchTab('store')" id="tab-store">SHOP</a>
+            <a href="#" onclick="switchTab('wallet')" id="tab-wallet">WALLET STUDIO</a>
+        </div>
+        <div class="nav-icons">
+            <i class="ri-search-line"></i>
+            <i class="ri-shopping-cart-2-line"></i>
+            <i class="ri-user-smile-line"></i>
+        </div>
+    </nav>
+
+    <!-- Store View (Cashier/Payment) -->
+    <main id="store-view" class="view active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>COMMUNITY-DRIVEN<br>CULTURE</h1>
+                <p>More than just a brand, we're a movement — connecting creatives, skaters, and trendsetters.</p>
+                <button class="shop-now" onclick="document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})">
+                    Shop now <i class="ri-arrow-right-line"></i>
+                </button>
+            </div>
+            <div class="hero-overlay"></div>
+        </section>
+
+        <section id="products-section" class="products-section">
+            <h2>NEW DROPS</h2>
+            <p class="subtitle">Stand out with our latest collection — bold designs, premium fabrics. Once they're gone, they're gone.</p>
+            
+            <div class="product-grid" id="productGrid">
+                <!-- Products loaded dynamically -->
+            </div>
+        </section>
+        
+        <!-- Checkout Modal -->
+        <div id="checkoutModal" class="modal">
+            <div class="modal-content checkout-container">
+                <div class="checkout-header">
+                    <h2>Checkout</h2>
+                    <button class="close-btn" onclick="closeCheckout()"><i class="ri-close-line"></i></button>
+                </div>
+                
+                <div class="checkout-body">
+                    <div class="order-summary" id="order-summary">
+                        <!-- selected product fills here -->
+                    </div>
+                    
+                    <div class="wallet-scanner">
+                        <h3>Payment Method: RFID Wallet</h3>
+                        <p>Please tap your card on the reader...</p>
+                        
+                        <div class="card-status" id="checkout-card-status">
+                            <i class="ri-rfid-line pulsing"></i> Waiting for card...
+                        </div>
+                        
+                        <div class="balance-info hidden" id="checkout-balance-info">
+                            <p>Card UID: <strong id="checkout-uid">-</strong></p>
+                            <p>Available Balance: <strong id="checkout-balance">0 RWF</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checkout-footer">
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <strong id="checkout-total">0 RWF</strong>
+                    </div>
+                    <button id="pay-btn" class="pay-btn" disabled>CONFIRM PAYMENT</button>
+                    <div id="payment-status" class="status-msg"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Wallet View (Admin/Top-up) -->
+    <main id="wallet-view" class="view hidden">
+        <div class="wallet-admin-container">
+            <div class="wallet-header">
+                <h2>Wallet Studio</h2>
+                <p>Administrator Panel: Instantly top up customer wallets across the network.</p>
+            </div>
+
+            <div class="wallet-dashboard">
+                <div class="wallet-card-ui">
+                    <div class="chip"></div>
+                    <div class="uid-display" id="admin-uid">TAP CARD TO SCAN</div>
+                    <div class="balance-label">CURRENT BALANCE</div>
+                    <div class="balance-display" id="admin-balance">0 RWF</div>
+                    <div class="logo">RAWBLOX PAY</div>
+                </div>
+
+                <div class="topup-form-container">
+                    <h3>Top Up Funds</h3>
+                    <div class="input-group">
+                        <label>Amount (RWF)</label>
+                        <input type="number" id="topup-amount" placeholder="e.g. 5000" disabled>
+                    </div>
+                    <button id="topup-btn" class="topup-btn" disabled>ADD FUNDS <i class="ri-arrow-right-line"></i></button>
+                    <div id="topup-status" class="status-msg"></div>
+                </div>
+            </div>
+            
+            <div class="ledger-container">
+                <h3>Live Network Activity</h3>
+                <table class="ledger-table">
+                    <thead>
+                        <tr>
+                            <th>UID</th>
+                            <th>Status/Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger-body">
+                        <tr><td colspan="2" class="text-center">Waiting for WebSocket connection...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">RAWBLOX</div>
+        <p>© 2026 Rawblox. Premium Streetwear. RFID Payment System implementation.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

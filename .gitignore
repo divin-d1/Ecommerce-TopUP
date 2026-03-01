@@ -1,0 +1,16 @@
+# Ignore virtual environments
+venv/
+env/
+.env
+
+# Ignore IDE files
+.idea/
+*.swp
+.vscode/
+
+# Keep database for submission as requested
+!backend/wallet.db
+
+# Ignore python cache
+__pycache__/
+*.pyc
